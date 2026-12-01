@@ -30,7 +30,8 @@ a{color:inherit;text-underline-offset:3px}
 nav{position:sticky;top:0;z-index:5;background:var(--slab);color:var(--slabink);padding:0 max(5vw,16px)}
 nav .in{display:flex;gap:4px 20px;align-items:center;overflow-x:auto;white-space:nowrap;min-height:52px}
 nav b{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:900;font-size:19px;margin-right:auto;padding-right:16px}
-nav a{text-decoration:none;font-size:15px;padding:12px 0;opacity:.85}
+nav .links{display:flex;gap:20px;flex:none}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:12px 0;opacity:.85}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .granite{background-color:var(--bg);background-image:radial-gradient(var(--grain) 1.2px,transparent 1.6px),radial-gradient(var(--grain) 1px,transparent 1.4px);background-size:13px 11px,7px 9px;background-position:0 0,4px 5px}
 .hero h1 .n{color:var(--red)}
@@ -68,7 +69,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .bar .f{display:block;height:100%;background:var(--mute)}
 .bar.hot .f{background:var(--red)}
 .bar .v{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:28px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13em,100%),1fr));gap:28px;margin-top:28px}
 .facts div{border-top:2px solid var(--red);padding-top:12px}
 .slab .facts div{border-color:#ff5249}
 .facts strong{display:block;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:clamp(40px,5vw,56px);line-height:1;white-space:nowrap}
@@ -81,7 +82,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tl time{font-weight:700;white-space:nowrap}
 .tl .tag{font-size:13px;color:var(--mute);margin-left:8px}
 .tl li[hidden]{display:none}
-.demands{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:2px;background:#3a3f44;margin-top:28px;border:2px solid #3a3f44}
+.demands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18em,100%),1fr));gap:2px;background:#3a3f44;margin-top:28px;border:2px solid #3a3f44}
 .demands label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;background:var(--slab);padding:22px;cursor:pointer}
 .demands input{width:24px;height:24px;margin:2px 0 0;accent-color:#ff5249}
 .demands b{display:block;font-size:18px;margin-bottom:4px}
@@ -93,19 +94,19 @@ textarea{width:100%;min-height:170px;font:16px/1.5 "Public Sans",sans-serif;padd
 .check{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .check li{padding-left:28px;position:relative}
 .check li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border:2px solid var(--red);border-radius:2px}
-.ig{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:4px;background:#ff5249;color:#16090a;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.ig{display:inline-block;max-width:100%;min-height:48px;line-height:28px;word-break:break-all;padding:10px 20px;border-radius:4px;background:#ff5249;color:#16090a;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 .ig:hover{background:#ff6c64}
 footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 footer ol{padding-left:20px;margin:8px 0 0;columns:2 22em;column-gap:40px}
 footer li{margin-bottom:6px;break-inside:avoid}
 @media(max-width:860px){.town,.two,.calc{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .l{grid-column:1/-1}.steps{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.fig{height:320px}}
+@media(max-width:600px){nav .in{flex-wrap:wrap;gap:0 16px;padding-bottom:4px}nav b{width:100%;padding:10px 0 0;font-size:17px}nav .links{display:flex;gap:16px;overflow-x:auto;width:100%;scrollbar-width:none}.demands label{padding:18px 16px}.calc{padding:18px}.box{padding:18px}.big{font-size:56px}.lead{font-size:17px}.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .l{grid-column:1/-1}.steps{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.fig{height:320px}}
 </style>
 </head>
 <body>
 <nav aria-label="Secciones"><div class="in">
 <b>Asociación Silicosis de Quintana</b>
-<a href="#quintana">Quintana</a><a href="#granito">El granito</a><a href="#que-es">Qué es</a><a href="#datos">Los datos</a><a href="#historia">Cronología</a><a href="#exigimos">Exigimos</a><a href="#actua">Actúa</a><a href="#nosotros">Quiénes somos</a>
+<span class="links"><a href="#quintana">Quintana</a><a href="#granito">El granito</a><a href="#que-es">Qué es</a><a href="#datos">Los datos</a><a href="#historia">Cronología</a><a href="#exigimos">Exigimos</a><a href="#actua">Actúa</a><a href="#nosotros">Quiénes somos</a></span>
 </div></nav>
 
 <header class="band hero granite" id="quintana"><div class="in">
@@ -242,7 +243,7 @@ footer li{margin-bottom:6px;break-inside:avoid}
 <p>Somos vecinos y vecinas de Quintana de la Serena afectados por la silicosis, nuestras familias y quienes nos acompañan. Muchos hemos dejado los pulmones en las canteras de granito que han dado de comer a este pueblo.</p>
 <p>Nos organizamos para que nadie más enferme trabajando, para que cada caso se reconozca como lo que es, una enfermedad profesional, y para que ninguna familia afronte esto sola.</p>
 </div>
-<div class="box" style="background:#1e2226;border-color:#3a3f44;color:var(--slabink)">
+<div class="box" style="overflow-wrap:anywhere;background:#1e2226;border-color:#3a3f44;color:var(--slabink)">
 <h3>Síguenos y escríbenos</h3>
 <p>Publicamos actividades, convocatorias y novedades en Instagram. También puedes escribirnos por mensaje privado.</p>
 <p><a class="ig" href="https://www.instagram.com/asociacionsilicosisdequintana/">@asociacionsilicosisdequintana</a></p>
