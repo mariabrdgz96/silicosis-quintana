@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asociación Silicosis de Quintana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE grave y digna, reivindicativa: un pueblo que pide justicia, sin estridencias
+   IDEA el granito gris de Quintana: losa moteada, corte de cantera, polvo
+   PICTURE el pueblo entero dibujado vecino a vecino (4.429 cuadros) con unos 400 en rojo
+   COLOUR blanco piedra, gris granito y grafito de cantera, rojo como único acento
+   TYPE Archivo condensada 900 + Public Sans
+   LAYOUT titular a todo lo ancho, la retícula del pueblo debajo a sangre; en móvil titular, retícula, cifras */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#111315);--ink:light-dark(#191b1d,#ecebe7);--mute:light-dark(#5a5f63,#a6abaf);--slab:light-dark(#2a2d30,#0b0c0d);--slabink:#f1efea;--red:light-dark(#c81d25,#ff5249);--line:light-dark(#d8d6d0,#2c3034);--card:light-dark(#ffffff,#1a1d20);--cell:light-dark(#b9bcbd,#3b4044);--grain:light-dark(rgba(40,44,48,.07),rgba(255,255,255,.04))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo","Arial Narrow",sans-serif;font-stretch:80%;font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,64px);max-width:22ch}
+h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:14px}
+h3{font-size:22px;font-weight:800;font-stretch:90%;margin-bottom:8px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--slab);color:var(--slabink);padding:0 max(5vw,16px)}
+nav .in{display:flex;gap:4px 20px;align-items:center;overflow-x:auto;white-space:nowrap;min-height:52px}
+nav b{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:900;font-size:19px;margin-right:auto;padding-right:16px}
+nav a{text-decoration:none;font-size:15px;padding:12px 0;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.granite{background-color:var(--bg);background-image:radial-gradient(var(--grain) 1.2px,transparent 1.6px),radial-gradient(var(--grain) 1px,transparent 1.4px);background-size:13px 11px,7px 9px;background-position:0 0,4px 5px}
+.hero h1 .n{color:var(--red)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin-top:14px}
+.town{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,18em);gap:clamp(20px,3vw,44px);align-items:end}
+.fig{position:relative;height:clamp(300px,36vw,430px)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-direction:column;gap:18px}
+.big{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:clamp(64px,9vw,112px);line-height:.9;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:1px;vertical-align:-1px;margin-right:6px}
+.cap{font-size:14px;color:var(--mute)}
+button{font:600 16px "Public Sans",sans-serif;min-height:44px;padding:8px 18px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.slab{background:var(--slab);color:var(--slabink)}
+.slab .cap,.slab .mute{color:#b3b8bc}
+.slab h2 em{font-style:normal;color:#ff5249}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px;background:#1e2226;border:1px solid #3a3f44;border-radius:6px;padding:24px}
+.calc label{display:block;font-weight:600;margin-bottom:8px}
+.calc input{width:100%;max-width:14em;font:600 20px "Public Sans",sans-serif;padding:10px 12px;border-radius:4px;border:1.5px solid #6b7175;background:#111315;color:#f1efea}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.presets button{border-color:#8a9094;color:#f1efea;min-height:40px;padding:6px 12px;font-size:15px}
+.res{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:clamp(56px,8vw,96px);line-height:.95;color:#ff5249;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:28px;background:var(--line);border:2px solid var(--line)}
+.steps div{background:var(--card);padding:20px}
+.steps svg{width:100%;height:84px;display:block;margin-bottom:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps p{font-size:15px;margin:0;color:var(--mute)}
+.bars{display:grid;gap:14px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.4em;gap:12px;align-items:center}
+.bar .l{font-size:15px;line-height:1.3}
+.bar .t{height:28px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:2px;overflow:hidden}
+.bar .t{display:block}
+.bar .f{display:block;height:100%;background:var(--mute)}
+.bar.hot .f{background:var(--red)}
+.bar .v{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:28px;margin-top:28px}
+.facts div{border-top:2px solid var(--red);padding-top:12px}
+.slab .facts div{border-color:#ff5249}
+.facts strong{display:block;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;font-size:clamp(40px,5vw,56px);line-height:1;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--mute)}
+.tl li.qs::before{border-color:var(--red);background:var(--red)}
+.tl li.es::before{border-color:var(--red)}
+.tl time{font-weight:700;white-space:nowrap}
+.tl .tag{font-size:13px;color:var(--mute);margin-left:8px}
+.tl li[hidden]{display:none}
+.demands{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:2px;background:#3a3f44;margin-top:28px;border:2px solid #3a3f44}
+.demands label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;background:var(--slab);padding:22px;cursor:pointer}
+.demands input{width:24px;height:24px;margin:2px 0 0;accent-color:#ff5249}
+.demands b{display:block;font-size:18px;margin-bottom:4px}
+.demands small{display:block;font-size:14px;color:#b3b8bc;line-height:1.45}
+.tally{margin-top:18px;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+textarea{width:100%;min-height:170px;font:16px/1.5 "Public Sans",sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.check{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border:2px solid var(--red);border-radius:2px}
+.ig{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:4px;background:#ff5249;color:#16090a;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.ig:hover{background:#ff6c64}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer ol{padding-left:20px;margin:8px 0 0;columns:2 22em;column-gap:40px}
+footer li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:860px){.town,.two,.calc{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .l{grid-column:1/-1}.steps{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.fig{height:320px}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones"><div class="in">
+<b>Asociación Silicosis de Quintana</b>
+<a href="#quintana">Quintana</a><a href="#granito">El granito</a><a href="#que-es">Qué es</a><a href="#datos">Los datos</a><a href="#historia">Cronología</a><a href="#exigimos">Exigimos</a><a href="#actua">Actúa</a><a href="#nosotros">Quiénes somos</a>
+</div></nav>
+
+<header class="band hero granite" id="quintana"><div class="in">
+<h1>En Quintana de la Serena, el polvo del granito ha enfermado a <span class="n">unos 400 vecinos</span>.</h1>
+<p class="lead">Un pueblo de unos 4.400 habitantes que lleva generaciones viviendo de sus canteras. La silicosis no tiene cura, y quienes la sufren siguen peleando para que se les reconozca.</p>
+<div class="town">
+<div class="fig" id="fig"><canvas id="cv" role="img" aria-label="Retícula de 4.429 cuadrados, uno por vecino de Quintana de la Serena, con unos 400 en rojo que representan a las personas diagnosticadas de silicosis"></canvas></div>
+<div class="legend">
+<div><div class="big">1 de 11</div><div>vecinos, aproximadamente, tiene un diagnóstico de silicosis</div></div>
+<p class="cap" style="margin:0"><span class="sw" style="background:var(--cell)"></span>Cada cuadrado es un vecino (padrón 2025: 4.429)<br><span class="sw" style="background:var(--red)"></span>Unas 400 personas diagnosticadas según el Servicio Extremeño de Salud (2020). No hay cifra oficial actualizada: la proporción es aproximada.</p>
+</div>
+</div>
+</div></header>
+
+<section class="band slab"><div class="in">
+<h2>¿Y si pasara en <em>tu ciudad</em>?</h2>
+<p class="mute">Aplica la misma proporción que sufre Quintana a cualquier población.</p>
+<div class="calc">
+<div>
+<label for="pop">Habitantes</label>
+<input id="pop" type="text" inputmode="numeric" value="150.570" autocomplete="off">
+<div class="presets" role="group" aria-label="Ejemplos">
+<button type="button" data-p="1000">Un pueblo de 1.000</button>
+<button type="button" data-p="150570">Badajoz</button>
+<button type="button" data-p="49128297">Toda España</button>
+</div>
+</div>
+<div aria-live="polite"><div class="res" id="res">13.600</div><div id="resTxt">personas enfermas de silicosis</div></div>
+</div>
+<p class="cap" style="margin-top:12px">Cálculo ilustrativo: unas 400 personas diagnosticadas sobre 4.429 habitantes. Población de Badajoz (INE 2024) y de España (INE, 1 de enero de 2025).</p>
+</div></section>
+
+<section class="band" id="granito"><div class="in">
+<h2>Lo natural también mata: el granito es hasta un 45% sílice</h2>
+<div class="two">
+<div>
+<p>Cuando se habla de silicosis hoy, casi todo el debate gira en torno a las encimeras de cuarzo artificial. Pero la piedra natural también enferma. Según el Ministerio de Sanidad, casi la mitad de los partes por silicosis (47,8%) vienen de los aglomerados de cuarzo y del procesado de piedra natural, sobre todo granito y pizarra.</p>
+<p>El granito contiene cuarzo, una forma de sílice cristalina. Cada vez que se perfora, se corta, se pule o se mueve, suelta un polvo fino que llega al fondo de los pulmones. En Quintana, durante décadas, ese polvo ha formado parte del trabajo diario.</p>
+</div>
+<div>
+<h3>Sílice cristalina en cada material</h3>
+<div class="bars" id="silBars"></div>
+<p class="cap" style="margin-top:12px">Porcentajes habituales según el INSST (Basequim 032).</p>
+</div>
+</div>
+<div class="steps" aria-label="Fases del trabajo en la cantera donde se genera polvo de sílice">
+<div><svg viewBox="0 0 200 84" aria-hidden="true"><rect x="0" y="52" width="200" height="32" fill="var(--cell)"/><rect x="60" y="20" width="12" height="44" fill="var(--ink)"/><rect x="50" y="12" width="32" height="10" fill="var(--ink)"/><g fill="var(--red)"><circle cx="86" cy="50" r="3"/><circle cx="96" cy="42" r="2.4"/><circle cx="104" cy="52" r="2"/><circle cx="112" cy="38" r="1.6"/><circle cx="92" cy="32" r="1.6"/></g></svg><b>Extracción</b><p>Perforar y arrancar bloques de la roca levanta polvo en el frente de cantera.</p></div>
+<div><svg viewBox="0 0 200 84" aria-hidden="true"><rect x="0" y="72" width="200" height="12" fill="var(--cell)"/><rect x="40" y="34" width="96" height="30" fill="var(--ink)"/><rect x="136" y="44" width="30" height="20" fill="var(--ink)"/><circle cx="62" cy="68" r="8" fill="var(--mute)"/><circle cx="146" cy="68" r="8" fill="var(--mute)"/><rect x="52" y="18" width="60" height="16" fill="var(--cell)"/><g fill="var(--red)"><circle cx="30" cy="62" r="2.6"/><circle cx="20" cy="54" r="2"/><circle cx="12" cy="64" r="1.6"/></g></svg><b>Transporte</b><p>Mover bloques y escombros por pistas secas mantiene el polvo en el aire.</p></div>
+<div><svg viewBox="0 0 200 84" aria-hidden="true"><rect x="20" y="50" width="160" height="22" fill="var(--cell)"/><circle cx="100" cy="36" r="24" fill="none" stroke="var(--ink)" stroke-width="6"/><circle cx="100" cy="36" r="4" fill="var(--ink)"/><g fill="var(--red)"><circle cx="128" cy="46" r="3"/><circle cx="138" cy="38" r="2.4"/><circle cx="146" cy="48" r="2"/><circle cx="154" cy="34" r="1.6"/><circle cx="70" cy="46" r="2.2"/></g></svg><b>Corte</b><p>Las cortadoras de disco disgregan el granito y liberan sílice respirable.</p></div>
+<div><svg viewBox="0 0 200 84" aria-hidden="true"><rect x="20" y="54" width="160" height="18" fill="var(--cell)"/><rect x="80" y="26" width="40" height="22" rx="4" fill="var(--ink)"/><rect x="96" y="8" width="8" height="20" fill="var(--ink)"/><g fill="var(--red)"><circle cx="128" cy="46" r="2.4"/><circle cx="136" cy="40" r="2"/><circle cx="70" cy="44" r="2.4"/><circle cx="62" cy="36" r="1.8"/></g></svg><b>Pulido y acabado</b><p>Pulir, apomazar y biselar en seco genera el polvo más fino y peligroso.</p></div>
+</div>
+</div></section>
+
+<section class="band slab" id="que-es"><div class="in">
+<h2>Un polvo que <em>no sale nunca</em> del pulmón</h2>
+<div class="two">
+<div>
+<p>La silicosis es una enfermedad pulmonar profesional causada por inhalar sílice cristalina respirable. Las partículas llegan a los alvéolos y no se eliminan: provocan cicatrices (fibrosis) que endurecen el pulmón y van robando aire.</p>
+<p>Es progresiva e incurable. Ningún tratamiento frena su avance, y en los casos más graves la única salida es el trasplante. Puede tardar 10, 15 o más años en dar la cara, por eso enferman también quienes ya dejaron la cantera.</p>
+</div>
+<div>
+<p>La sílice cristalina está clasificada como cancerígena: también causa cáncer de pulmón. Sanidad pide además reconocer como enfermedad profesional dolencias autoinmunes ligadas a ella, como la esclerodermia, la artritis reumatoide o el lupus.</p>
+<p>En sus primeras fases casi no da síntomas. Tos persistente, cansancio y falta de aire al subir una cuesta son señales para pedir una valoración.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="datos"><div class="in">
+<h2>Una enfermedad que vuelve con fuerza</h2>
+<div class="facts">
+<div><strong>632</strong>nuevos casos de silicosis en España en 2025, un récord</div>
+<div><strong>5.900</strong>partes por silicosis entre 2007 y 2024</div>
+<div><strong>4.418</strong>muertes por silicosis en España entre 1990 y 2020</div>
+<div><strong>&gt; 1.000</strong>vecinos trabajaban en las canteras de Quintana antes de la crisis, según CCOO</div>
+</div>
+<div class="two" style="margin-top:40px">
+<div>
+<h3>Nuevos casos de silicosis en España</h3>
+<div class="bars" id="natBars"></div>
+<p class="cap" style="margin-top:12px">Partes de enfermedad profesional. Fuente: CEPROSS / Seguridad Social, vía Ministerio de Sanidad y elDiario.es.</p>
+</div>
+<div>
+<h3>Extremadura: casos nuevos reconocidos cada año</h3>
+<div class="bars" id="regBars"></div>
+<p class="cap" style="margin-top:12px">Partes de enfermedad profesional por silicosis en Extremadura: 84 entre 2020 y 2023, el 5,3% de los de toda España. Fuente: Ministerio de Sanidad, <i>La remergencia de la silicosis en España</i>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band granite" id="historia"><div class="in">
+<h2>Quintana lleva años dando la voz de alarma</h2>
+<div class="tabs" role="group" aria-label="Filtrar cronología">
+<button type="button" data-f="all" aria-pressed="true">Todo</button>
+<button type="button" data-f="qs" aria-pressed="false">Quintana</button>
+<button type="button" data-f="es" aria-pressed="false">España</button>
+<button type="button" data-f="mundo" aria-pressed="false">Resto del mundo</button>
+</div>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band slab" id="exigimos"><div class="in">
+<h2>Lo que <em>exigimos</em></h2>
+<p class="mute">Marca las reivindicaciones que apoyas: se añadirán a tu mensaje en la sección siguiente.</p>
+<div class="demands" id="dem"></div>
+<p class="tally" id="tally"></p>
+</div></section>
+
+<section class="band" id="actua"><div class="in two">
+<div>
+<h2>Haz ruido por Quintana</h2>
+<p>Comparte este mensaje en redes, envíalo a tus representantes políticos o llévalo a tu sindicato. Se actualiza con las reivindicaciones que hayas marcado.</p>
+<div class="box">
+<label for="msg" class="cap">Tu mensaje</label>
+<textarea id="msg"></textarea>
+<div class="row"><button type="button" id="copy">Copiar mensaje</button><span id="copied" class="cap" role="status"></span></div>
+</div>
+</div>
+<div>
+<h3>Si trabajas o has trabajado en la cantera</h3>
+<ul class="check">
+<li>Exige que se trabaje con agua: perforación, corte y pulido en húmedo, y riego de pistas y acopios.</li>
+<li>Usa protección respiratoria adecuada (FFP3 o superior) bien ajustada, y cabinas cerradas y filtradas en la maquinaria.</li>
+<li>Pide la evaluación de riesgos con mediciones de sílice cristalina en tu puesto.</li>
+<li>Reclama vigilancia de la salud específica, también si ya no trabajas en el sector: la enfermedad aparece años después.</li>
+<li>Ante tos persistente o falta de aire, pide valoración en la consulta de silicosis del Hospital Don Benito-Villanueva y que se estudie como enfermedad profesional, no común.</li>
+<li>No lo afrontes solo: escríbenos y te acompañamos.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band slab" id="nosotros"><div class="in two">
+<div>
+<h2>Asociación <em>Silicosis de Quintana</em></h2>
+<p>Somos vecinos y vecinas de Quintana de la Serena afectados por la silicosis, nuestras familias y quienes nos acompañan. Muchos hemos dejado los pulmones en las canteras de granito que han dado de comer a este pueblo.</p>
+<p>Nos organizamos para que nadie más enferme trabajando, para que cada caso se reconozca como lo que es, una enfermedad profesional, y para que ninguna familia afronte esto sola.</p>
+</div>
+<div class="box" style="background:#1e2226;border-color:#3a3f44;color:var(--slabink)">
+<h3>Síguenos y escríbenos</h3>
+<p>Publicamos actividades, convocatorias y novedades en Instagram. También puedes escribirnos por mensaje privado.</p>
+<p><a class="ig" href="https://www.instagram.com/asociacionsilicosisdequintana/">@asociacionsilicosisdequintana</a></p>
+<p class="cap">instagram.com/asociacionsilicosisdequintana</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<strong>Fuentes</strong>
+<ol>
+<li><a href="https://www.focuspiedra.com/abre-la-primera-consulta-para-la-silicosis-en-quintana-de-la-serena/">Abre la primera consulta para la silicosis en Quintana de la Serena</a>, Focus Piedra (datos del SES)</li>
+<li><a href="https://www.eldiario.es/extremadura/sociedad/hospital-don-benito-quintana-serena_1_1118841.html">El Hospital de Don Benito ya diagnostica la silicosis de las canteras de Quintana</a>, elDiario.es Extremadura</li>
+<li><a href="https://www.canalextremadura.es/noticias/extremadura/los-marmolistas-alertan-de-un-aglomerado-de-cuarzo-con-altos-niveles-de-polvo">Quintana de la Serena, epicentro extremeño de la silicosis</a>, Canal Extremadura, 2021</li>
+<li><a href="https://www.focuspiedra.com/ccoo-denuncia-200-casos-de-silicosis-por-granito-en-extramadura/">CCOO denuncia 200 casos de silicosis por granito en Extremadura</a>, Focus Piedra</li>
+<li><a href="https://www.insst.es/basequim/032-mecanizado-de-tableros-con-contenido-en-silice-cristalina">Basequim 032: mecanizado de tableros con sílice cristalina</a>, INSST</li>
+<li><a href="https://www.sanidad.gob.es/fr/gabinete/notasPrensa.do?id=6648">Sanidad confirma un resurgimiento de la silicosis en España</a>, abril 2025</li>
+<li><a href="https://www.insst.es/noticias-insst/jornada-tecnica-la-remergencia-de-la-silicosis-en-el-siglo-xxi-retos-y-actuaciones1">La remergencia de la silicosis en el siglo XXI</a>, INSST</li>
+<li><a href="https://www.eldiario.es/1_c97de5">Más de 600 nuevos casos de silicosis en 2025</a>, elDiario.es, mayo 2026</li>
+<li><a href="https://www.eldiario.es/1_cbb14d">La mayor sociedad de neumología del mundo pide prohibir las encimeras de cuarzo</a>, elDiario.es, julio 2026</li>
+<li><a href="https://www.infobae.com/espana/2024/01/09/esta-es-la-nueva-enfermedad-por-la-que-se-podra-cobrar-la-pension-de-incapacidad-permanente/">El Congreso aprueba reconocer la incapacidad permanente por silicosis</a>, Infobae, enero 2024</li>
+<li><a href="https://en.wikipedia.org/wiki/Quintana_de_la_Serena">Quintana de la Serena: padrón 2025 (INE)</a></li>
+<li><a href="https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe/february-2024/national-ban-on-engineered-stone-announced">Australia: prohibición nacional de la piedra artificial</a>, WorkSafe Queensland</li>
+</ol>
+<p style="margin-top:16px">Una iniciativa de la Asociación Silicosis de Quintana · <a href="https://www.instagram.com/asociacionsilicosisdequintana/">Instagram</a>. Página informativa y de sensibilización; no sustituye el consejo médico ni jurídico.</p>
+</div></footer>
+
+<script>
+{
+const POP=4429,SICK=400;
+const fig=document.getElementById("fig"),cv=document.getElementById("cv");
+let seed=4429;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const order=[...Array(POP).keys()];
+for(let i=POP-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+const rank=new Int32Array(POP).fill(-1);order.slice(0,SICK).forEach((v,i)=>rank[v]=i);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let prog=reduce?1:0,raf=0;
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,dpr=window.devicePixelRatio||1;
+  if(!W||!H)return;
+  cv.width=W*dpr;cv.height=H*dpr;
+  const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+  const cs=getComputedStyle(document.body);
+  const cell=cs.getPropertyValue("--cell").trim()||"#b9bcbd";
+  const tmp=document.createElement("span");tmp.style.color="var(--red)";document.body.appendChild(tmp);
+  const red=getComputedStyle(tmp).color;tmp.remove();
+  const tmp2=document.createElement("span");tmp2.style.color="var(--cell)";document.body.appendChild(tmp2);
+  const grey=getComputedStyle(tmp2).color;tmp2.remove();
+  let s=Math.floor(Math.sqrt(W*H/POP)*100)/100;
+  let cols,rows;
+  while(true){cols=Math.floor(W/s);rows=Math.ceil(POP/cols);if(rows*s<=H)break;s-=.1}
+  const gap=s>6?1:.6,ox=(W-cols*s)/2,oy=H-rows*s;
+  c.clearRect(0,0,W,H);
+  const shown=Math.round(SICK*prog);
+  for(let i=0;i<POP;i++){
+    const x=ox+(i%cols)*s,y=oy+Math.floor(i/cols)*s;
+    const isRed=rank[i]>=0&&rank[i]<shown;
+    c.fillStyle=isRed?red:grey;
+    c.fillRect(x,y,s-gap,s-gap);
+  }
+};
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(!reduce){
+  const t0=performance.now()+300;
+  const step=t=>{prog=Math.min(1,Math.max(0,(t-t0)/1800));draw();if(prog<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+
+const fmt=n=>Math.round(n).toLocaleString("es-ES");
+const pop=document.getElementById("pop"),res=document.getElementById("res"),resTxt=document.getElementById("resTxt");
+const calc=()=>{
+  const n=parseInt(pop.value.replace(/\D/g,""),10);
+  if(!n||n<1){res.textContent="—";resTxt.textContent="Escribe un número de habitantes";return}
+  const r=n*SICK/POP;
+  const v=r>=1000?Math.round(r/100)*100:Math.round(r);
+  res.textContent=fmt(v);
+  resTxt.textContent=v===1?"persona enferma de silicosis":"personas enfermas de silicosis";
+};
+pop.addEventListener("input",calc);
+document.querySelectorAll(".presets button").forEach(b=>b.addEventListener("click",()=>{pop.value=fmt(+b.dataset.p);calc()}));
+calc();
+
+const bars=(id,rows,max)=>{
+  document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar${r.hot?" hot":""}"><span class="l">${r.l}</span><span class="t"><span class="f" style="width:${Math.max(r.w??r.v/max*100,.6)}%"></span></span><span class="v">${r.t??fmt(r.v)}</span></div>`).join("");
+};
+bars("silBars",[
+  {l:"Aglomerado de cuarzo",w:95,t:"≤ 95%"},
+  {l:"Granito",w:45,t:"30–45%",hot:true},
+  {l:"Pizarra",w:40,t:"25–40%"},
+  {l:"Porcelánico",w:25,t:"< 25%"},
+  {l:"Mármol",w:10,t:"≤ 10%"}
+],100);
+bars("natBars",[{l:"2000",v:15},{l:"2024",v:520},{l:"2025",v:632,hot:true}],632);
+bars("regBars",[{l:"2020",v:21},{l:"2021",v:22},{l:"2022",v:14},{l:"2023",v:27,hot:true}],27);
+
+const TL=[
+  {d:"2000",f:"es",t:"España registra solo 15 casos de silicosis como enfermedad profesional. Se la daba por desaparecida."},
+  {d:"Hacia 2002",f:"qs",t:"Salen a la luz casos de silicosis entre los trabajadores de las canteras de Quintana, y los sindicatos inician una fuerte presión contra la enfermedad."},
+  {d:"2013",f:"qs",t:"CCOO denuncia 200 casos de silicosis de grado 2 por polvo de granito en la comarca. Quienes tienen grado 1 no reciben ayudas y deben seguir trabajando."},
+  {d:"2020",f:"qs",t:"Abre en el Hospital Don Benito-Villanueva la primera consulta de alta resolución para la silicosis. Hasta entonces los pacientes tenían que viajar al Instituto Nacional de Silicosis, en Oviedo. El SES cifra en unas 400 las personas diagnosticadas en Quintana."},
+  {d:"Nov. 2021",f:"qs",t:"En el Día contra la Silicosis, se pide que la incapacidad se reconozca desde el diagnóstico, sea cual sea el grado."},
+  {d:"Dic. 2023",f:"es",t:"El Congreso aprueba una iniciativa para reconocer la incapacidad permanente ante un diagnóstico de silicosis."},
+  {d:"Dic. 2023",f:"mundo",t:"Australia anuncia la prohibición de la piedra artificial, vigente desde el 1 de julio de 2024."},
+  {d:"Abr. 2025",f:"es",t:"Sanidad confirma el resurgimiento: casi la mitad de los partes vienen del aglomerado de cuarzo y de la piedra natural, sobre todo granito y pizarra."},
+  {d:"May. 2026",f:"es",t:"España cierra 2025 con 632 casos, un récord."},
+  {d:"May. 2026",f:"mundo",t:"Reino Unido prohíbe el corte en seco e impone controles de salud periódicos."},
+  {d:"Jul. 2026",f:"mundo",t:"La Sociedad Americana del Tórax concluye que el agua, la ventilación y las mascarillas no han bastado para controlar la exposición."}
+];
+const TAG={qs:"Quintana",es:"España",mundo:"Resto del mundo"};
+const tl=document.getElementById("tl");
+tl.innerHTML=TL.map(e=>`<li class="${e.f}" data-f="${e.f}"><time>${e.d}</time><span class="tag">${TAG[e.f]}</span><p>${e.t}</p></li>`).join("");
+const fb=[...document.querySelectorAll(".tabs button")];
+fb.forEach(b=>b.addEventListener("click",()=>{
+  fb.forEach(x=>x.setAttribute("aria-pressed",x===b));
+  tl.querySelectorAll("li").forEach(li=>li.hidden=!(b.dataset.f==="all"||li.dataset.f===b.dataset.f));
+}));
+
+const DEM=[
+  {id:"d1",b:"Incapacidad desde el diagnóstico",s:"Que la silicosis dé derecho a incapacidad sea cual sea su grado. Nadie debería seguir respirando polvo con los pulmones ya dañados.",m:"reconocer la incapacidad desde el diagnóstico, sea cual sea el grado"},
+  {id:"d2",b:"Reconocimiento como enfermedad profesional, sin pleitos",s:"Que cada caso de silicosis se reconozca como profesional y no como enfermedad común, sin años de juicios.",m:"reconocer cada caso como enfermedad profesional sin necesidad de pleitos"},
+  {id:"d3",b:"Jubilación anticipada para el sector de la piedra",s:"Coeficientes reductores para quienes trabajan en la extracción y elaboración del granito, como ya se ha planteado en el Congreso.",m:"aplicar coeficientes reductores de jubilación al sector del granito"},
+  {id:"d4",b:"Control real del polvo en canteras y talleres",s:"Trabajo en húmedo, aspiración, cabinas filtradas, mediciones e inspecciones de verdad.",m:"garantizar el control del polvo en canteras y talleres con inspecciones reales"},
+  {id:"d5",b:"Bajar el límite de exposición a la mitad",s:"De 0,05 a 0,025 mg/m³ de sílice cristalina respirable, como reclama CCOO.",m:"reducir el límite de exposición a sílice a 0,025 mg/m³"},
+  {id:"d6",b:"Vigilancia de la salud de por vida",s:"Seguimiento médico también para extrabajadores y una consulta de silicosis en Don Benito con medios suficientes.",m:"asegurar vigilancia de la salud de por vida y reforzar la consulta de silicosis de Don Benito"},
+  {id:"d7",b:"Reconocer todas las enfermedades de la sílice",s:"Cáncer de pulmón y enfermedades autoinmunes como la esclerodermia, la artritis reumatoide o el lupus.",m:"reconocer el cáncer de pulmón y las enfermedades autoinmunes causadas por la sílice"},
+  {id:"d8",b:"Apoyo a las familias",s:"Ayudas para cuidadores y para las familias de quienes han muerto por silicosis.",m:"apoyar a las familias afectadas"}
+];
+const dem=document.getElementById("dem");
+dem.innerHTML=DEM.map(d=>`<label for="${d.id}"><input type="checkbox" id="${d.id}" checked><span><b>${d.b}</b><small>${d.s}</small></span></label>`).join("");
+const msg=document.getElementById("msg"),tally=document.getElementById("tally");
+const compose=()=>{
+  const on=DEM.filter(d=>document.getElementById(d.id).checked);
+  tally.textContent=on.length?`Apoyas ${on.length} de ${DEM.length} reivindicaciones.`:"Marca al menos una reivindicación.";
+  const list=on.map(d=>d.m);
+  const req=list.length>1?list.slice(0,-1).join(", ")+" y "+list.at(-1):(list[0]||"actuar ya");
+  msg.value=`En Quintana de la Serena, un pueblo de unos 4.400 habitantes, unas 400 personas tienen silicosis por el polvo de las canteras de granito. Es una enfermedad incurable y evitable, y en España los casos no paran de crecer: 632 nuevos en 2025, un récord. Pido a las autoridades ${req}. Con la @asociacionsilicosisdequintana. #Silicosis #QuintanaDeLaSerena`;
+};
+dem.addEventListener("change",compose);
+compose();
+const copied=document.getElementById("copied");
+document.getElementById("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(msg.value);copied.textContent="Copiado."}
+  catch(e){msg.select();copied.textContent="Selecciona el texto y cópialo manualmente."}
+});
+}
+</script>
+</body>
+</html>
